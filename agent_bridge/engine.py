@@ -454,6 +454,7 @@ class Engine:
         prompt, brief = self._prompt(me)
         label = f"Turn {s['turn'] + 1}/{s['max_turns']}"
         self.emit(Event("turn_start", me, label))
+        store.append_prompt(s, f"{label} · {NAMES[me]}", prompt)
         ctx = self._ctx(brief)
         t0 = time.monotonic()
         res: TurnResult | None = None

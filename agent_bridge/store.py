@@ -35,6 +35,12 @@ def append_transcript(state: dict, text: str) -> None:
         f.write(text)
 
 
+def append_prompt(state: dict, header: str, prompt: str) -> None:
+    """Exactly what an agent was sent, for debugging odd turns (prompts.log next to the transcript)."""
+    with open(Path(state["run_dir"]) / "prompts.log", "a") as f:
+        f.write(f"===== {header} · {dt.datetime.now():%H:%M:%S}\n{prompt}\n\n")
+
+
 def transcript_path(state: dict) -> Path:
     return Path(state["run_dir"]) / "transcript.md"
 

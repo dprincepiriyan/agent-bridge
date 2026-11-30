@@ -174,3 +174,13 @@ def test_has_stop():
     assert has_stop("hello\n[[DONE]]", "[[DONE]]")
     assert has_stop("hello\n  [[DONE]]  \n", "[[DONE]]")
     assert not has_stop("I won't say [[DONE]] yet", "[[DONE]]")
+
+
+def test_prompts_log_records_what_each_agent_was_sent():
+    eng, ad, _ = make(Settings(turns=2))
+    eng.add_user_message("use Rust")
+    asyncio.run(eng.run())
+    log = (eng.run_dir / "prompts.log").read_text()
+    assert log.count("===== Turn ") == 2
+    assert "===== Turn 1/2 · Claude" in log and "The user says:\nuse Rust" in log
+    assert ad["agy"].prompts[0] in log
