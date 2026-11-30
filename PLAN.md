@@ -137,3 +137,10 @@ Deviation: `install.sh` falls back to a private virtual environment when `uv` is
 - [x] Your own roles as Markdown files (`/role create`, `/role reload`), usable everywhere, can replace built-ins.
 - [x] Saved teams (`/mode save`, `/mode <name>`, `/mode delete`, `--team`) — roles, models, settings, budgets.
 - [x] Run budgets (`/budget`, `--budget-*`): time, total turns, Claude 5-hour usage, cost; checked between turns.
+
+## v0.9.0 (cleanup)
+
+- [x] Removed dead code, the legacy role_a/role_b system (old configs/teams converted on load) and the v0.1 run migration.
+- [x] `prompts.log` per run: exactly what each agent was sent.
+- [x] GitHub Actions CI (Python 3.11 + 3.14).
+- [ ] Antigravity usage tracking: not possible — `agy` exposes no usage/quota data (only per-turn tokens).

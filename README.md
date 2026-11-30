@@ -31,7 +31,7 @@ With a Claude Pro/Max subscription and no `ANTHROPIC_API_KEY` set, Claude turns 
 
 ```
 $ agent-bridge
-╭─ agent-bridge v0.8.0 ──────────────────────────────────────────────╮
+╭─ agent-bridge v0.9.0 ──────────────────────────────────────────────╮
 │ Claude: default   Antigravity: gemini-3.8-flash-low                │
 │ Mode: debate · Turns: 8 · Perms: none · Dir: per-run workspace     │
 ╰────────────────────────────────────────────────────────────────────╯
@@ -57,7 +57,7 @@ Antigravity, I'll take the first position: Go is the better choice…
 | `/role [agent] [role]` | Give an agent a role (`/role agy orchestrator`), `/role swap`, `/role create` (your own, saved as a file), `/role reload`; works mid-conversation too |
 | `/roles` | Show who does what and every available role |
 | `/mode [mode]` | Team preset: `build-review`, `orchestrated`, `design-build`, `build-test`, `secure-build`, `plan`, `debate`, `brainstorm`, `custom`, or one of your saved teams. `/mode save <name>` · `/mode delete <name>` |
-| `/budget [limits]` | Hard caps per conversation: `30m`, `2h`, `50 turns`, `usage 80%` (Claude 5-hour window), `cost $5`, `off` |
+| `/budget [limits]` | Hard caps per conversation: `30m`, `2h`, `50 turns`, `usage 80%` (Claude 5-hour window; Antigravity doesn't report usage), `cost $5`, `off` |
 | `/turns [n]` | Max turns for this conversation and the default for new ones |
 | `/first [agent]` | Who speaks first |
 | `/perms [level]` | `none` (talk only) · `edits` (auto-accept file edits) · `auto` (edits + commands) |
@@ -184,7 +184,7 @@ The agents never push. They commit locally every turn, and you decide when the r
 
 | What | Where |
 |---|---|
-| Runs (transcripts, `state.json`, `summary.md`, workspaces) | `~/.local/share/agent-bridge/runs/` |
+| Runs (transcripts, `prompts.log` with exactly what each agent was sent, `state.json`, `summary.md`, workspaces) | `~/.local/share/agent-bridge/runs/` |
 | Defaults | `~/.config/agent-bridge/config.toml` |
 | Input history | `~/.local/state/agent-bridge/history` |
 | Antigravity model list cache (24h) | `~/.cache/agent-bridge/` |
@@ -202,7 +202,7 @@ Runs from v0.1 (`~/agent-bridge/runs`) are moved there automatically.
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -e '.[dev]'
-.venv/bin/pytest                                  # offline: uses fake agents
+.venv/bin/pytest                                  # offline: uses fake agents; CI runs it on every push (3.11 + 3.14)
 AGENT_BRIDGE_FAKE=1 .venv/bin/agent-bridge        # try the UI without spending quota
 ```
 
