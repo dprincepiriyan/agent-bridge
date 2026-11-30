@@ -19,7 +19,7 @@ from rich.text import Text
 from .. import __version__, config
 from ..agents import make_adapters, missing_executables
 from ..config import Settings
-from ..engine import Engine, Event, role_for
+from ..engine import Engine, role_for
 from ..roles import CUSTOM, role_name
 from ..presets import AGENTS, NAMES
 from ..notify import Notifier

@@ -17,7 +17,7 @@ from rich.text import Text
 from .. import budget, config, store, teams
 from ..config import Settings
 from ..render import tilde
-from ..engine import Engine, resolve_roles, role_for
+from ..engine import Engine, role_for
 from ..agents.models import match_models
 from ..presets import AGENTS, EFFORTS, MODES, NAMES, PERMS
 from ..roles import (BUILTIN_ROLES, CUSTOM, LEADS, PARTNER, ROLE_KEY_RE, ROLES, TEAMS, USER_ROLES,

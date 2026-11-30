@@ -5,10 +5,8 @@ NAMES = {"claude": "Claude", "agy": "Antigravity"}
 
 STOP_DEFAULT = "[[DONE]]"
 
-from .roles import CUSTOM, ROLES, TEAMS  # noqa: E402
+from .roles import CUSTOM, TEAMS  # noqa: E402
 
-# mode name: (description, first speaker's role text, second speaker's role text)
-ROLE_PRESETS = {k: (t.summary, ROLES[t.first].text, ROLES[t.second].text) for k, t in TEAMS.items()}
 MODES = tuple(TEAMS) + (CUSTOM,)
 
 PERMS = {
