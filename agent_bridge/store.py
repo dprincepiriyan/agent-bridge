@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import datetime as dt
 import json
-import shutil
 from pathlib import Path
 
 from . import config
@@ -137,34 +136,3 @@ def search_runs(query: str, runs: list[dict]) -> list[dict]:
         if all(w in hay for w in words):
             out.append(r)
     return out
-
-
-def legacy_dirs() -> list[Path]:
-    cands = {Path(__file__).resolve().parent.parent / "runs", Path.home() / "agent-bridge" / "runs"}
-    return [p for p in cands if p.is_dir() and p.resolve() != runs_dir().resolve()]
-
-
-def migrate_legacy() -> int:
-    """Move v0.1 runs (<repo>/runs) into the data dir. Returns number moved."""
-    moved = 0
-    for old in legacy_dirs():
-        for d in sorted(old.iterdir()):
-            if not (d / "state.json").is_file():
-                continue
-            target = runs_dir() / d.name
-            if target.exists():
-                continue
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.move(str(d), str(target))
-            sp = target / "state.json"
-            try:
-                raw = sp.read_text().replace(str(d), str(target))
-                sp.write_text(raw)
-            except OSError:
-                pass
-            moved += 1
-        try:
-            old.rmdir()  # only succeeds if empty
-        except OSError:
-            pass
-    return moved

@@ -3,7 +3,7 @@ import json
 import sys
 from pathlib import Path
 
-from agent_bridge import config, store
+from agent_bridge import config
 from agent_bridge.agents.agy import AgyAdapter
 from agent_bridge.agents.base import AgentError, TurnContext, stream_process
 from agent_bridge.agents.claude import ClaudeAdapter
@@ -122,19 +122,6 @@ def test_config_corrupt_file_falls_back():
     config.config_file().write_text("this is = = not toml")
     s, warn = config.load()
     assert s == config.Settings() and warn
-
-
-def test_legacy_migration(tmp_path, monkeypatch):
-    old = tmp_path / "oldrepo" / "runs"
-    d = old / "20250101-000000"
-    (d / "workspace").mkdir(parents=True)
-    (d / "state.json").write_text(json.dumps({"run_dir": str(d), "workdir": str(d / "workspace")}))
-    monkeypatch.setattr(store, "legacy_dirs", lambda: [old])
-    assert store.migrate_legacy() == 1
-    new = store.runs_dir() / d.name
-    st = json.loads((new / "state.json").read_text())
-    assert st["workdir"] == str(new / "workspace")
-    assert not old.exists()
 
 
 def test_agy_empty_reply_gets_nudged_in_same_conversation(tmp_path, monkeypatch):

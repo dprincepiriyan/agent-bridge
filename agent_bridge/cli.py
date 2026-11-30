@@ -6,7 +6,7 @@ import asyncio
 import signal
 import sys
 
-from . import __version__, config, store
+from . import __version__, config
 from .agents import make_adapters, missing_executables
 from .engine import Engine
 from .presets import AGENTS, EFFORTS, MODES, PERMS
@@ -176,9 +176,6 @@ def main(argv: list[str] | None = None) -> int:
     warnings += s.validate()
     for w in warnings:
         print(f"warning: {w}", file=sys.stderr)
-    moved = store.migrate_legacy()
-    if moved:
-        print(f"Moved {moved} old run(s) to {store.runs_dir()}", file=sys.stderr)
 
     if args.topic or args.resume:
         return run_headless(s, args)
