@@ -13,7 +13,7 @@ from .roles import CUSTOM, TEAMS, role_name
 
 # What a team captures. Not the project folder, timeouts or notifications: a team should work anywhere.
 TEAM_FIELDS = (
-    "preset", "first", "role_a", "role_b",
+    "preset", "first",
     "claude_role", "claude_role_text", "agy_role", "agy_role_text",
     "claude_model", "claude_effort", "agy_model", "agy_effort",
     "perms", "turns", "max_words", "verify", "checkpoints",
@@ -53,7 +53,7 @@ def save_team(name: str, s: Settings) -> Path:
 
 def load_team(name: str) -> dict:
     path = teams_dir() / f"{name}.toml"
-    data = tomllib.loads(path.read_text())
+    data = config.convert_legacy_roles(tomllib.loads(path.read_text()))
     return {k: v for k, v in data.items() if k in TEAM_FIELDS}
 
 

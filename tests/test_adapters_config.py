@@ -108,7 +108,7 @@ def test_stream_process_timeout_kills(tmp_path):
 
 
 def test_config_roundtrip_and_validation():
-    s = config.Settings(turns=12, claude_model="opus", role_a='say "hi"\nthere')
+    s = config.Settings(turns=12, claude_model="opus", claude_role="custom", claude_role_text='say "hi"\nthere')
     config.save(s)
     loaded, warn = config.load()
     assert warn == [] and loaded == s

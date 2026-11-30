@@ -37,8 +37,6 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("topic", nargs="?", help="topic or task (omit for the interactive app)")
     ap.add_argument("-P", "--preset", "--mode", dest="preset", choices=MODES, help="team preset (type of work)")
     ap.add_argument("-T", "--team", metavar="NAME", help="load a team you saved with /mode save (flags still win)")
-    ap.add_argument("--role-a", help="custom role for the agent that speaks first")
-    ap.add_argument("--role-b", help="custom role for the agent that speaks second")
     ap.add_argument("-f", "--first", choices=AGENTS)
     ap.add_argument("-n", "--turns", type=int, help="max total turns")
     ap.add_argument("--perms", choices=PERMS)
@@ -77,7 +75,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def apply_args(s: config.Settings, args: argparse.Namespace) -> None:
-    for key in ("preset", "role_a", "role_b", "first", "turns", "perms", "workdir", "timeout", "retries",
+    for key in ("preset", "first", "turns", "perms", "workdir", "timeout", "retries",
                 "max_words", "stop_token", "claude_model", "claude_effort", "agy_model", "agy_effort",
                 "idle_timeout", "verify", "verify_timeout", "checkpoints", "judge", "auto_verdict", "notify",
                 "claude_role", "claude_role_text", "agy_role", "agy_role_text",
@@ -86,8 +84,6 @@ def apply_args(s: config.Settings, args: argparse.Namespace) -> None:
         v = getattr(args, key, None)
         if v is not None:
             setattr(s, key, v)
-    if (args.role_a or args.role_b) and args.preset is None:
-        s.preset = "custom"
     for a in AGENTS:
         key = getattr(args, f"{a}_role", None)
         if key in LEADS and args.first is None:  # orchestrator/architect/product opens

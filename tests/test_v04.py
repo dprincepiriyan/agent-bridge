@@ -1,6 +1,5 @@
 """Notifications, /diff, /init wizard, interrupted-turn handling."""
 import asyncio
-import subprocess
 
 import pytest
 

@@ -172,7 +172,6 @@ async def run_wizard(app: "App") -> None:
     s = app.settings
     preset, first = team.split(":")
     s.workdir, s.verify, s.perms, s.preset, s.first = str(wd), verify, perms, preset, first
-    s.role_a = s.role_b = ""
     s.claude_role = s.agy_role = ""  # follow the chosen team
     s.turns = max(s.turns, 16)
     app.engine = None

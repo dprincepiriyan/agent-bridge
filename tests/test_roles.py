@@ -3,7 +3,7 @@ import asyncio
 from agent_bridge.agents.fake import FakeAdapter
 from agent_bridge.cli import apply_args, build_parser
 from agent_bridge.config import Settings
-from agent_bridge.engine import Engine, resolve_roles, role_for
+from agent_bridge.engine import Engine, role_for
 from agent_bridge.roles import ROLES, TEAMS
 
 
@@ -24,9 +24,18 @@ def test_explicit_role_overrides_mode_and_custom_text():
     assert role_for(s, "agy")[0] == "reviewer"
 
 
-def test_legacy_role_a_b_still_work():
-    s = Settings(preset="custom", role_a="Do A", role_b="Do B")
-    assert resolve_roles(s) == ("Do A", "Do B")
+def test_legacy_role_a_b_are_converted_on_load():
+    from agent_bridge import config, teams
+    config.config_file().parent.mkdir(parents=True, exist_ok=True)
+    config.config_file().write_text('preset = "custom"\nfirst = "agy"\nrole_a = "Do A"\nrole_b = "Do B"\n')
+    s, warn = config.load()
+    assert warn == []
+    assert role_for(s, "agy") == ("custom", "Do A") and role_for(s, "claude") == ("custom", "Do B")
+    teams.teams_dir().mkdir(parents=True, exist_ok=True)
+    (teams.teams_dir() / "old.toml").write_text('role_a = "Lead"\nclaude_role = "coder"\n')
+    t = Settings()
+    assert teams.apply_team(t, teams.load_team("old")) == []
+    assert t.claude_role == "coder"  # an explicit role is kept; the old text doesn't override it
 
 
 def test_every_team_uses_known_roles():

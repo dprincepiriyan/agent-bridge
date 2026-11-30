@@ -45,17 +45,9 @@ def role_for(s: Settings, agent: str) -> tuple[str, str]:
     if key in ROLES:
         return key, ROLES[key].text
     first = agent == s.first
-    legacy = (s.role_a if first else s.role_b).strip()
-    if legacy:
-        return CUSTOM, legacy
     team = TEAMS.get(s.preset) or TEAMS["build-review"]
     k = team.first if first else team.second
     return k, ROLES[k].text
-
-
-def resolve_roles(s: Settings) -> tuple[str, str]:
-    """Role texts for (first speaker, second speaker)."""
-    return role_for(s, s.first)[1], role_for(s, other_of(s.first))[1]
 
 
 def is_debate(state: dict) -> bool:

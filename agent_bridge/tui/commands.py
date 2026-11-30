@@ -320,7 +320,6 @@ async def cmd_mode(app: "App", args: list[str]) -> None:
             app.info("Applies to new conversations (/new). To change roles in this conversation, use /role.")
         return
     s.preset = choice
-    s.role_a = s.role_b = ""
     if choice == CUSTOM:
         for a in AGENTS:
             if not await _choose_role(app, a):

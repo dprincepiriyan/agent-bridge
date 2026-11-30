@@ -38,8 +38,6 @@ def config_file() -> Path:
 @dataclass
 class Settings:
     preset: str = "build-review"
-    role_a: str = ""          # legacy: custom role text for the first speaker
-    role_b: str = ""          # legacy: custom role text for the second speaker
     claude_role: str = ""     # role key from the library, "custom", or "" = follow the mode
     claude_role_text: str = ""  # text for claude_role = "custom"
     agy_role: str = ""
@@ -114,6 +112,17 @@ class Settings:
         return warn
 
 
+def convert_legacy_roles(data: dict) -> dict:
+    """role_a/role_b (role text for the first/second speaker, before v0.6) → per-agent custom roles."""
+    first = data.get("first") if data.get("first") in AGENTS else "claude"
+    second = "agy" if first == "claude" else "claude"
+    for key, agent in (("role_a", first), ("role_b", second)):
+        text = data.pop(key, "")
+        if isinstance(text, str) and text.strip() and not data.get(f"{agent}_role"):
+            data[f"{agent}_role"], data[f"{agent}_role_text"] = CUSTOM, text.strip()
+    return data
+
+
 def load() -> tuple[Settings, list[str]]:
     from .roles import load_user_roles
     role_warn = load_user_roles()  # before validation, so saved settings may name your own roles
@@ -122,7 +131,7 @@ def load() -> tuple[Settings, list[str]]:
     if not path.exists():
         return s, role_warn
     try:
-        data = tomllib.loads(path.read_text())
+        data = convert_legacy_roles(tomllib.loads(path.read_text()))
     except (tomllib.TOMLDecodeError, OSError) as e:
         return s, role_warn + [f"config: could not read {path}: {e}; using defaults"]
     warn = list(role_warn)

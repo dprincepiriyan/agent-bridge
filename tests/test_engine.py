@@ -4,7 +4,6 @@ import json
 import pytest
 
 from agent_bridge import store
-from agent_bridge.agents.base import AgentError
 from agent_bridge.agents.fake import FakeAdapter
 from agent_bridge.config import Settings
 from agent_bridge.engine import Engine, has_stop

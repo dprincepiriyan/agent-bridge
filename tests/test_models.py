@@ -5,7 +5,7 @@ import sys
 import pytest
 
 from agent_bridge.agents.agy import AgyAdapter
-from agent_bridge.agents.base import AgentError, ConfigError, TurnContext, looks_like_bad_model
+from agent_bridge.agents.base import ConfigError, TurnContext, looks_like_bad_model
 from agent_bridge.agents.fake import FakeAdapter
 from agent_bridge.agents.models import match_models
 from agent_bridge.config import Settings
